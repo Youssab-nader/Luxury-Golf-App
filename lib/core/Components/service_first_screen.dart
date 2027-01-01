@@ -14,6 +14,12 @@ class ServiceFirstScreen extends StatefulWidget {
   final String subText;
   final LinearGradient mainIconColor;
   final String navScreenName;
+  final String pendingRouteName;
+  final String historyRouteName;
+  final String pendingTitle;
+  final String pendingSubtitle;
+  final String historyTitle;
+  final String historySubtitle;
 
   const ServiceFirstScreen({
     super.key,
@@ -23,6 +29,12 @@ class ServiceFirstScreen extends StatefulWidget {
     required this.subText,
     required this.mainIconColor,
     required this.navScreenName,
+    this.pendingRouteName = AppRouts.fixPindingServices,
+    this.historyRouteName = AppRouts.fixHistory,
+    this.pendingTitle = 'Pending service',
+    this.pendingSubtitle = 'Pending services',
+    this.historyTitle = 'Service History',
+    this.historySubtitle = 'Past repairs',
   });
 
   @override
@@ -44,14 +56,13 @@ class _ServiceFirstScreenState extends State<ServiceFirstScreen> {
                   widget.topImagePath,
                   width: double.infinity,
                   height: 256.h,
-                  fit: BoxFit.fill,
+                  fit: BoxFit.cover,
                 ),
-                Positioned(top: 15, left: 8, child: ArrowBack()),
+                const Positioned(top: 36, left: 10, child: ArrowBack()),
               ],
             ),
-
             Padding(
-              padding: EdgeInsetsGeometry.fromLTRB(24.w, 69.h, 12.w, 80.h),
+              padding: EdgeInsets.fromLTRB(18.w, 40.h, 18.w, 40.h),
               child: Column(
                 children: [
                   ServiceCategoryCard(
@@ -70,22 +81,22 @@ class _ServiceFirstScreenState extends State<ServiceFirstScreen> {
                     children: [
                       ServiceCategoryCard(
                         gradientColor: AppColors.green3101,
-                        mainText: 'Pending service',
-                        subText: ' Pending services',
+                        mainText: widget.pendingTitle,
+                        subText: widget.pendingSubtitle,
                         svgIconPath: 'assets/icons/pinding_icon.svg',
-                        cardWidth: 165,
+                        cardWidth: 162,
                         onTap: () {
-                          context.pushNamed(AppRouts.fixPindingServices);
+                          context.pushNamed(widget.pendingRouteName);
                         },
                       ),
                       ServiceCategoryCard(
                         gradientColor: AppColors.orangeFFF5,
-                        mainText: 'Service History',
-                        subText: ' past repairs',
+                        mainText: widget.historyTitle,
+                        subText: widget.historySubtitle,
                         svgIconPath: 'assets/icons/history_Icon.svg',
-                        cardWidth: 165,
+                        cardWidth: 162,
                         onTap: () {
-                          context.pushNamed(AppRouts.fixHistory);
+                          context.pushNamed(widget.historyRouteName);
                         },
                       ),
                     ],

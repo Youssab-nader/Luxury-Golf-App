@@ -79,6 +79,15 @@ class AppColors {
   static const Color greenB9F = Color(0xffB9F8CF);
   static const Color greenDCF = Color(0xffDCFCE7);
   static const Color greenF0F = Color(0xffDCFCE7);
+  static const Color green007 = Color(0xff007A55);
+  static const Color greenECF = Color(0xffECFDF5);
+
+  static const Color blue0026 = Color(0xff002636);
+  static const Color greyF3F4 = Color(0xffF3F4F6);
+  static const Color amberFEF = Color(0xffFEF3C7);
+  static const Color amberD97 = Color(0xffD97706);
+  static const Color redFEE = Color(0xffFEE2E2);
+  static const Color redB91 = Color(0xffB91C1C);
 
   static const Color yellowFEF = Color(0xffFEFCE8);
   static const Color yellow733 = Color(0xff733E0A);

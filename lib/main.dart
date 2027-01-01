@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:luxury_golf_app/Features/Notifications/Controllers/notification_controller.dart';
+import 'package:luxury_golf_app/Features/Rent/Controllers/rent_controller.dart';
 import 'package:luxury_golf_app/core/Data/Local_data/local_storage_service.dart';
 import 'package:luxury_golf_app/core/routing/router_generation.dart';
 import 'package:luxury_golf_app/core/styles/app_themes.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,23 +13,51 @@ void main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final NotificationController _notificationController;
+  late final RentController _rentController;
+
+  @override
+  void initState() {
+    super.initState();
+    _notificationController = NotificationController();
+    _rentController = RentController(notifications: _notificationController);
+  }
+
+  @override
+  void dispose() {
+    _rentController.dispose();
+    _notificationController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          title: 'Luxury Golf Egypt ',
-          theme: AppThemes.lightTheme,
-          routerConfig: RouterGeneration.mainRoutingInApp,
-        );
-      },
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: _notificationController),
+        ChangeNotifierProvider.value(value: _rentController),
+      ],
+      child: ScreenUtilInit(
+        designSize: const Size(375, 812),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            title: 'Luxury Golf Egypt ',
+            theme: AppThemes.lightTheme,
+            routerConfig: RouterGeneration.mainRoutingInApp,
+          );
+        },
+      ),
     );
   }
 }
