@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:luxury_golf_app/Features/Auth/Controllers/auth_controller.dart';
+import 'package:luxury_golf_app/Features/Auth/Data/mock_auth_repository.dart';
+import 'package:luxury_golf_app/Features/Auth/Data/remote_auth_repository.dart';
 import 'package:luxury_golf_app/Features/Notifications/Controllers/notification_controller.dart';
 import 'package:luxury_golf_app/Features/Notifications/Data/mock_notification_repository.dart';
 import 'package:luxury_golf_app/Features/Notifications/Data/remote_notification_repository.dart';
@@ -26,12 +29,17 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  late final AuthController _authController;
   late final NotificationController _notificationController;
   late final RentController _rentController;
 
   @override
   void initState() {
     super.initState();
+    final authRepo =
+        ApiConfig.useMockApi
+            ? MockAuthRepository.instance
+            : RemoteAuthRepository();
     final notificationRepo =
         ApiConfig.useMockApi
             ? MockNotificationRepository.instance
@@ -41,6 +49,7 @@ class _MyAppState extends State<MyApp> {
             ? MockRentRepository.instance
             : RemoteRentRepository();
 
+    _authController = AuthController(repository: authRepo);
     _notificationController = NotificationController(
       repository: notificationRepo,
     );
@@ -54,6 +63,7 @@ class _MyAppState extends State<MyApp> {
   void dispose() {
     _rentController.dispose();
     _notificationController.dispose();
+    _authController.dispose();
     super.dispose();
   }
 
@@ -61,6 +71,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: _authController),
         ChangeNotifierProvider.value(value: _notificationController),
         ChangeNotifierProvider.value(value: _rentController),
       ],

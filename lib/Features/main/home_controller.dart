@@ -13,18 +13,43 @@ class HomeController extends ChangeNotifier {
   CustomerModel customer = CustomerModel(
     name: '',
     email: '',
-    photoURL: '',
+    photoURL: null,
     passWord: '',
     phoneNumber: '',
     serviceHistory: [],
   );
 
-  void loadUserData() async {
-    final userDataString = PreferencesManager().getString(
-      key: AppKeysConfig.userDataKey,
-    );
-    customer = CustomerModel.fromJson(jsonDecode(userDataString ?? ''));
-    await PreferencesManager().setString(key: AppKeysConfig.userNameKey, value: customer.name);
-    notifyListeners();
+  Future<void> loadUserData() async {
+    final prefs = PreferencesManager();
+    final userDataString = prefs.getString(key: AppKeysConfig.userDataKey);
+    if (userDataString == null || userDataString.trim().isEmpty) {
+      final fallbackName = prefs.getString(key: AppKeysConfig.userNameKey);
+      if (fallbackName != null && fallbackName.isNotEmpty) {
+        customer = CustomerModel(
+          name: fallbackName,
+          email: prefs.getString(key: AppKeysConfig.userEmailKey) ?? '',
+          photoURL: null,
+          passWord: '',
+          phoneNumber: prefs.getString(key: AppKeysConfig.userPhoneNumKey),
+          serviceHistory: [],
+        );
+        notifyListeners();
+      }
+      return;
+    }
+
+    try {
+      final decoded = jsonDecode(userDataString);
+      if (decoded is Map<String, dynamic>) {
+        customer = CustomerModel.fromJson(decoded);
+        await prefs.setString(
+          key: AppKeysConfig.userNameKey,
+          value: customer.name,
+        );
+        notifyListeners();
+      }
+    } catch (_) {
+      // Malformed cached JSON — keep safe default state instead of crashing.
+    }
   }
 }

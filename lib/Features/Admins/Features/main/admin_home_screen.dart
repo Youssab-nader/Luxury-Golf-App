@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:luxury_golf_app/Features/Auth/Controllers/auth_controller.dart';
 import 'package:luxury_golf_app/Features/Notifications/Controllers/notification_controller.dart';
 import 'package:luxury_golf_app/Features/Rent/Controllers/rent_controller.dart';
 import 'package:luxury_golf_app/core/Widgets/clickable_card.dart';
@@ -51,6 +52,19 @@ class AdminsHomeScreen extends StatelessWidget {
                               style: AppTextStyles.blueE7Fw400s14,
                             ),
                           ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Logout',
+                        onPressed: () async {
+                          await context.read<AuthController>().logout();
+                          if (!context.mounted) return;
+                          context.goNamed(AppRouts.login);
+                        },
+                        icon: const Icon(
+                          Icons.logout_rounded,
+                          color: AppColors.white,
+                          size: 24,
                         ),
                       ),
                       Stack(
