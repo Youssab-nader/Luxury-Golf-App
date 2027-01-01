@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:luxury_golf_app/Features/Notifications/Controllers/notification_controller.dart';
+import 'package:luxury_golf_app/Features/Notifications/Data/mock_notification_repository.dart';
+import 'package:luxury_golf_app/Features/Notifications/Data/remote_notification_repository.dart';
 import 'package:luxury_golf_app/Features/Rent/Controllers/rent_controller.dart';
+import 'package:luxury_golf_app/Features/Rent/Data/mock_rent_repository.dart';
+import 'package:luxury_golf_app/Features/Rent/Data/remote_rent_repository.dart';
+import 'package:luxury_golf_app/core/Config/api_config.dart';
 import 'package:luxury_golf_app/core/Data/Local_data/local_storage_service.dart';
 import 'package:luxury_golf_app/core/routing/router_generation.dart';
 import 'package:luxury_golf_app/core/styles/app_themes.dart';
@@ -27,8 +32,22 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _notificationController = NotificationController();
-    _rentController = RentController(notifications: _notificationController);
+    final notificationRepo =
+        ApiConfig.useMockApi
+            ? MockNotificationRepository.instance
+            : RemoteNotificationRepository();
+    final rentRepo =
+        ApiConfig.useMockApi
+            ? MockRentRepository.instance
+            : RemoteRentRepository();
+
+    _notificationController = NotificationController(
+      repository: notificationRepo,
+    );
+    _rentController = RentController(
+      repository: rentRepo,
+      notifications: _notificationController,
+    );
   }
 
   @override

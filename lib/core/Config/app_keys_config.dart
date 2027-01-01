@@ -21,4 +21,7 @@ class AppKeysConfig {
   static final reqStateKey = 'reqStateKey';
 
   static final fixRequestsKey = 'fixRequests';
+  static final authTokenKey = 'authToken';
+  static final userRoleKey = 'userRole'; // 'user' | 'employee'
+  static final userIdKey = 'userId';
 }
